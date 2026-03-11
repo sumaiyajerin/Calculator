@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Calculator</title>
+</head>
+
+<body class="bg-amber-50 min-h-screen flex items-center justify-center">
+
+  <div class="bg-pink-700 p-6 rounded-lg shadow-lg w-80">
+    
+  
+    <input type="text" name="display"
+      class="w-full h-14 mb-4  text-2xl px-3 rounded bg-white"
+      >
+
+   
+    <div class="grid grid-cols-4 gap-3">
+
+      <input type="button" value="AC" onclick="clearDisplay()" class="bg-gray-200 p-3 rounded">
+      <input type="button" value="DE"  onclick="del()" class="bg-gray-200 p-3 rounded">
+      <input type="button" value="."  onclick="addValue('.')" class="bg-gray-200 p-3 rounded">
+      <input type="button" value="/"  onclick="addValue('/')" class="bg-red-600 p-3 rounded">
+
+      <input type="button" value="7" onclick="addValue('7')"  class="bg-white p-3 rounded">
+      <input type="button" value="8" onclick="addValue('8')"  class="bg-white p-3 rounded">
+      <input type="button" value="9" onclick="addValue('9')"  class="bg-white p-3 rounded">
+      <input type="button" value="*" onclick="addValue('*')"  class="bg-red-500 p-3 rounded">
+
+      <input type="button" value="4" onclick="addValue('4')" class="bg-white p-3 rounded">
+      <input type="button" value="5" onclick="addValue('5')"  class="bg-white p-3 rounded">
+      <input type="button" value="6" onclick="addValue('6')"  class="bg-white p-3 rounded">
+      <input type="button" value="-" onclick="addValue('-')"  class="bg-red-400 p-3 rounded">
+
+      <input type="button" value="1" onclick="addValue('1')"  class="bg-white p-3 rounded">
+      <input type="button" value="2" onclick="addValue('2')"  class="bg-white p-3 rounded">
+      <input type="button" value="3" onclick="addValue('3')"  class="bg-white p-3 rounded">
+      <input type="button" value="+" onclick="addValue('+')"  class="bg-red-300 p-3 rounded">
+
+      <input type="button" value="00" onclick="addValue('00')" class="bg-white p-3 rounded">
+      <input type="button" value="0" onclick="addValue('0')" class="bg-white p-3 rounded">
+      <input type="button" value="%" onclick="addValue('%')" class="bg-white p-3 rounded">
+      <input type="button" value="=" onclick="calculate()" class="bg-orange-400 p-3 rounded">
+
+    </div>
+  </div>
+
+  <script>
+    
+const display = document.querySelector('input[name="display"]');
+
+function addValue(value) {
+  display.value += value;
+}
+
+function clearDisplay() {
+  display.value = "";
+}
+
+function del() {
+  display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+ 
+    display.value = eval(display.value);
+}
+  </script>
+ 
+</body>
+</html>
